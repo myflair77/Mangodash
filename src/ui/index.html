@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MangoDash — 업무현황 대시보드</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28">
+            <rect width="32" height="32" rx="8" fill="#F97316"/>
+            <rect x="6" y="6" width="9" height="11" rx="2.5" fill="#fff"/>
+            <rect x="17" y="6" width="9" height="6" rx="2.5" fill="#fff"/>
+            <rect x="17" y="14" width="9" height="12" rx="2.5" fill="#fff"/>
+            <rect x="6" y="19" width="9" height="7" rx="2.5" fill="#fff" fill-opacity="0.85"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name">MangoDash</div>
+          <div class="brand-sub">업무현황 대시보드</div>
+        </div>
+      </div>
+
+      <div class="profile-switcher">
+        <select id="profileSelect" title="워크스페이스 프로필 전환"></select>
+        <button id="btnAddProfile" class="icon-btn" title="새 워크스페이스 추가">+</button>
+      </div>
+
+      <nav class="nav-list" id="navList">
+        <button class="nav-item active" data-view="home">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-label">홈 브리핑</span>
+        </button>
+        <button class="nav-item" data-view="works">
+          <span class="nav-icon">🗂️</span>
+          <span class="nav-label">업무 · 매뉴얼</span>
+          <span class="nav-badge" id="badgeWorks">0</span>
+        </button>
+        <button class="nav-item" data-view="tasks">
+          <span class="nav-icon">📋</span>
+          <span class="nav-label">작업 DB</span>
+          <span class="nav-badge" id="badgeTasks">0</span>
+        </button>
+        <button class="nav-item" data-view="resources">
+          <span class="nav-icon">📅</span>
+          <span class="nav-label">업무 리소스</span>
+        </button>
+        <button class="nav-item" data-view="reconcile">
+          <span class="nav-icon">🛰️</span>
+          <span class="nav-label">정합성 · 스킬</span>
+          <span class="nav-badge warn" id="badgeIssues" style="display:none">0</span>
+        </button>
+        <button class="nav-item" data-view="analytics">
+          <span class="nav-icon">📊</span>
+          <span class="nav-label">통계 · 인수인계</span>
+        </button>
+        <button class="nav-item" data-view="settings">
+          <span class="nav-icon">⚙️</span>
+          <span class="nav-label">설정</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-section">
+        <div class="sidebar-section-header">
+          <span>즐겨찾기 핀</span>
+          <button id="btnAddPin" class="icon-btn sm" title="자주 쓰는 파일·폴더·URL 고정">+</button>
+        </div>
+        <div id="pinsList" class="pins-list"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div id="syncStatus" class="sync-status">로컬 실시간 감시 중</div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 id="viewTitle" class="view-title">홈 브리핑</h1>
+          <span id="viewSubtitle" class="view-subtitle"></span>
+        </div>
+        <div class="topbar-right">
+          <button id="btnUpdateNotice" class="btn primary sm" style="display:none" title="새 버전 업데이트 가능">🔔 업데이트</button>
+          <button id="btnSearchTrigger" class="search-trigger" title="통합 검색 (Ctrl+K)">
+            <span>🔍 검색...</span>
+            <kbd>Ctrl+K</kbd>
+          </button>
+          <button id="btnQuickTask" class="btn primary">+ 새 작업</button>
+          <button id="btnAddManual" class="btn">+ 매뉴얼</button>
+          <button id="btnRefresh" class="icon-btn" title="새로고침">↻</button>
+          <button id="btnTheme" class="icon-btn" title="라이트/다크 테마 전환">🌙</button>
+        </div>
+      </header>
+
+      <main id="mainContent" class="main-content">
+        <div class="loading-state">데이터를 불러오는 중...</div>
+      </main>
+    </div>
+
+    <!-- Task Detail Slide Drawer -->
+    <aside id="taskDrawer" class="drawer hidden">
+      <div class="drawer-header">
+        <div class="drawer-title-wrap">
+          <span id="drawerAreaBadge" class="pill"></span>
+          <h2 id="drawerTitle"></h2>
+        </div>
+        <button id="btnCloseDrawer" class="icon-btn">✕</button>
+      </div>
+      <div id="drawerBody" class="drawer-body"></div>
+    </aside>
+  </div>
+
+  <!-- Global Search Modal (Ctrl+K) -->
+  <div id="searchModal" class="modal-backdrop hidden">
+    <div class="modal search-modal">
+      <div class="search-input-wrap">
+        <span>🔍</span>
+        <input id="globalSearchInput" type="text" placeholder="작업명, 본문, 업무영역, 매뉴얼, 협업처, 시스템 통합 검색..." autocomplete="off" />
+        <kbd>ESC</kbd>
+      </div>
+      <div id="searchResults" class="search-results">
+        <div class="empty-hint">검색어를 입력하면 SQLite FTS5 엔진이 모든 작업 노트·매뉴얼·업무현황을 즉시 검색합니다.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Generic Form / Preview Modal -->
+  <div id="genericModal" class="modal-backdrop hidden">
+    <div class="modal" id="genericModalBox">
+      <div class="modal-header">
+        <h3 id="genericModalTitle"></h3>
+        <button id="btnCloseGenericModal" class="icon-btn">✕</button>
+      </div>
+      <div id="genericModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

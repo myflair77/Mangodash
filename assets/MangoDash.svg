@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF9F1C"/>
+      <stop offset="100%" stop-color="#FF6B00"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#FFF7ED" stop-opacity="0.92"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="url(#bg)"/>
+  <!-- Dashboard Bento Grid -->
+  <rect x="24" y="26" width="36" height="44" rx="10" fill="url(#card)"/>
+  <rect x="68" y="26" width="36" height="24" rx="10" fill="url(#card)"/>
+  <rect x="68" y="58" width="36" height="44" rx="10" fill="url(#card)"/>
+  <rect x="24" y="78" width="36" height="24" rx="10" fill="url(#card)" fill-opacity="0.88"/>
+  <!-- Accent bars -->
+  <rect x="31" y="36" width="22" height="5" rx="2.5" fill="#FF7A00"/>
+  <rect x="31" y="46" width="16" height="4" rx="2" fill="#FDBA74"/>
+  <rect x="31" y="55" width="20" height="4" rx="2" fill="#FED7AA"/>
+  <circle cx="86" cy="80" r="10" fill="#FF7A00" fill-opacity="0.18"/>
+  <path d="M81 80 L85 84 L92 75" stroke="#EA580C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>
